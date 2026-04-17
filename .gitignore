@@ -1,0 +1,37 @@
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Entornos y caché de Python (tests opcionales) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# --- Variables de entorno (por si añades keys u otra config local) ---
+.env
+.env.*
+!.env.example
+
+# --- Editores / herramientas ---
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Logs ---
+*.log

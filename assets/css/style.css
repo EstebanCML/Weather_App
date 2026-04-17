@@ -1,0 +1,188 @@
+/* Tipografía base + fondo en html (Bootstrap .bg-body en body usa !important y tapaba el gradiente en modo claro) */
+html {
+    min-height: 100%;
+    font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+    background-color: var(--bs-body-bg);
+    background-image: linear-gradient(
+        160deg,
+        var(--bs-body-bg) 0%,
+        color-mix(in srgb, var(--bs-primary) 12%, var(--bs-body-bg)) 38%,
+        color-mix(in srgb, var(--bs-secondary-color) 4%, var(--bs-body-bg)) 70%,
+        var(--bs-body-bg) 100%
+    );
+    background-attachment: fixed;
+}
+
+html[data-bs-theme="dark"] {
+    background-image: linear-gradient(
+        160deg,
+        var(--bs-body-bg) 0%,
+        color-mix(in srgb, var(--bs-primary) 14%, var(--bs-body-bg)) 40%,
+        var(--bs-body-bg) 100%
+    );
+}
+
+main h1 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+body.min-vh-100.bg-body {
+    background-color: transparent !important;
+}
+
+body {
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Contenedor principal del formulario / resultados */
+.weather-card {
+    max-width: 56rem;
+    border-radius: var(--bs-border-radius-xl, 1rem);
+    border: 1px solid var(--bs-border-color-translucent);
+    overflow: hidden;
+}
+
+html[data-bs-theme="light"] .weather-card {
+    box-shadow:
+        0 0.125rem 0.25rem rgba(0, 0, 0, 0.06),
+        0 0.5rem 1.25rem rgba(0, 0, 0, 0.08);
+}
+
+html[data-bs-theme="dark"] .weather-card {
+    box-shadow:
+        0 0.125rem 0.35rem rgba(0, 0, 0, 0.35),
+        0 0.35rem 1rem rgba(0, 0, 0, 0.25);
+}
+
+.city-rows .city-row .remove-city-row.d-none {
+    pointer-events: none;
+}
+
+/* Encabezado de bloque de resultados */
+.weather-result-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Tarjetas de ciudad (resultados) */
+.weather-city-card {
+    background-color: var(--bs-tertiary-bg);
+    border-color: var(--bs-border-color-translucent) !important;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    border-radius: var(--bs-border-radius-lg, 0.5rem);
+}
+
+html[data-bs-theme="light"] .weather-city-card {
+    box-shadow:
+        0 0.0625rem 0.125rem rgba(0, 0, 0, 0.05),
+        0 0.25rem 0.5rem rgba(0, 0, 0, 0.06);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .weather-city-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.12);
+    }
+
+    html[data-bs-theme="dark"] .weather-city-card:hover {
+        box-shadow: 0 0.35rem 1rem rgba(0, 0, 0, 0.45);
+    }
+
+    html[data-bs-theme="light"] .weather-city-card:hover {
+        box-shadow:
+            0 0.25rem 0.5rem rgba(0, 0, 0, 0.08),
+            0 0.5rem 1.25rem rgba(0, 0, 0, 0.1);
+    }
+}
+
+.weather-temp {
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+
+/* Métricas (clima actual): grid + chips */
+.weather-metrics {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem 1rem;
+}
+
+.weather-metrics .weather-metrics-item {
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--bs-border-radius);
+    background-color: color-mix(in srgb, var(--bs-body-bg) 65%, transparent);
+    border: 1px solid var(--bs-border-color-translucent);
+}
+
+html[data-bs-theme="light"] .weather-metrics .weather-metrics-item {
+    background-color: var(--bs-body-bg);
+    border-color: var(--bs-border-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Tabla pronóstico diario */
+.forecast-daily-host .table-responsive {
+    max-height: min(50vh, 22rem);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--bs-border-radius);
+    border: 1px solid var(--bs-border-color-translucent);
+}
+
+.forecast-daily-table {
+    font-size: 0.875rem;
+    --weather-thead-bg: var(--bs-tertiary-bg);
+}
+
+.forecast-daily-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bs-secondary-color);
+    background-color: var(--weather-thead-bg);
+    border-bottom: 1px solid var(--bs-border-color);
+    box-shadow: 0 1px 0 var(--bs-border-color-translucent);
+}
+
+.forecast-daily-table tbody td {
+    padding: 0.6rem 0.85rem;
+    vertical-align: middle;
+}
+
+.forecast-daily-table tbody tr + tr td {
+    border-top-color: var(--bs-border-color-translucent);
+}
+
+/* Formulario: legibilidad móvil (evita zoom iOS) y áreas táctiles */
+.weather-card .form-control,
+.weather-card .form-select {
+    font-size: 1rem;
+}
+
+@media (max-width: 575.98px) {
+    .city-row .btn {
+        min-height: 2.75rem;
+    }
+}
+
+/* Focus visible (teclado) */
+main :is(button, a, select, .form-control, .form-select):focus-visible {
+    outline: 0.125rem solid var(--bs-primary);
+    outline-offset: 0.125rem;
+}
+
+#theme-toggle:focus-visible {
+    outline: 0.125rem solid var(--bs-primary);
+    outline-offset: 0.125rem;
+}
